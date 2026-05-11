@@ -1,4 +1,10 @@
 #wp-user-notification-dialog {
+
+  ul {
+    padding-left: 20px;
+    list-style: disc;
+  }
+  
   dialog {
     box-sizing: border-box;
     padding: 2rem 3rem;
