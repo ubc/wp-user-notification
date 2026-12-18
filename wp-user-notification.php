@@ -15,7 +15,12 @@
 
 namespace WP\User_Notification;
 
-define( 'WP_USER_NOTIFICATION_URL', plugin_dir_url( __FILE__ ) );
+// Build the URL from WPMU_PLUGIN_URL rather than plugin_dir_url( __FILE__ ). As a
+// must-use plugin loaded through a symlinked mu-plugins directory, __FILE__ resolves to
+// the symlink target, which does not sit under WPMU_PLUGIN_DIR; plugin_dir_url() then
+// cannot map it and returns a broken URL (the absolute filesystem path pasted after
+// /wp-content/plugins/), so the dialog's CSS/JS 404. WPMU_PLUGIN_URL is symlink-safe.
+define( 'WP_USER_NOTIFICATION_URL', trailingslashit( WPMU_PLUGIN_URL ) . 'wp-user-notification/' );
 define( 'WP_USER_NOTIFICATION_DIR', plugin_dir_path( __FILE__ ) );
 
 require_once __DIR__ . '/inc/class-wp-user-notification.php';
